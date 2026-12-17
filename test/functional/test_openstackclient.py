@@ -26,6 +26,9 @@ class TestOpenStackClient(unittest.TestCase):
         # NB: Only runs for v1 auth, to exercise our keystoneauth plugin
         cls.skip_tests = (TEST_CONFIG is None or
                           TEST_CONFIG['auth_version'] != '1')
+        if cls.skip_tests:
+            return
+
         cls.env = {
             'OS_AUTH_TYPE': 'v1password',
             'OS_AUTH_URL': TEST_CONFIG['auth_url'] or '',
